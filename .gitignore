@@ -1,0 +1,23 @@
+# Runtime data and generated outputs stay on this machine.
+/data/
+/runtime*/
+/verification/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.duckdb*
+*.parquet
+*.csv
+*.html
+*.json.gz
+*.zip
+*.log
+*.partial
+*.lock
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

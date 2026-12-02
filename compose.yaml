@@ -1,0 +1,10 @@
+services:
+  carbon:
+    build: .
+    init: true
+    environment:
+      TZ: UTC
+    volumes:
+      - ./data:/app/data
+    mem_limit: 2g
+    cpus: 2
