@@ -10,6 +10,18 @@ A data pipeline that uses Great Britain's electricity carbon-intensity forecasts
 - Evaluates scheduling decisions using later historical estimates.
 - Generates an HTML report with Plotly charts.
 
+## Results
+
+All 12 simulated jobs met their deadlines in each strategy.
+
+| Strategy | Forecast emissions (gCO₂) | Later estimate (gCO₂) |
+|---|---:|---:|
+| Earliest feasible | 990.58 | 1,121.78 |
+| Carbon-aware | 893.28 | 1,331.18 |
+| Capacity greedy | 896.88 | 1,341.38 |
+
+The carbon-aware strategy predicted 9.8% lower emissions, but later estimates indicated 18.7% higher emissions than the baseline. These are simulated results, not measured savings.
+
 ## Tech stack
 
 Python, Pandas, SQL, DuckDB, Parquet, Plotly, Docker and pytest.
@@ -34,7 +46,5 @@ Start-Process .\data\live\reports\latest.html
 ## Data
 
 [NESO Carbon Intensity API](https://carbonintensity.org.uk/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Computing jobs are synthetic; no real workloads are dispatched.
-
-In one historical simulation, carbon-aware scheduling predicted 9.8% lower emissions but later estimates indicated 18.7% higher emissions than the earliest-feasible baseline. These are simulated results, not measured savings.
 
 The demo uses an archived forecast. Later historical estimates must be retrieved separately for evaluation, and revised API data may change the results.
